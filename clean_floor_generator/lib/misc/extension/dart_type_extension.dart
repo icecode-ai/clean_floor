@@ -6,7 +6,8 @@ extension DartTypeExtension on DartType {
   bool get isNullable {
     switch (nullabilitySuffix) {
       case NullabilitySuffix.question:
-      case NullabilitySuffix.star: // support legacy code without non-nullables
+      case NullabilitySuffix.star:
+        // support legacy code without non-nullables
         return true;
       case NullabilitySuffix.none:
         return false;
