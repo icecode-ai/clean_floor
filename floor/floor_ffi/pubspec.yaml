@@ -1,0 +1,15 @@
+name: floor_ffi
+description: >
+  The typesafe, reactive, and lightweight SQLite abstraction for your Flutter applications.
+  This library is the runtime dependency.
+version: 1.2.0
+homepage: https://floor.codes
+publish_to: none
+
+environment:
+  sdk: '>=3.2.6 <4.0.0'
+
+dependencies:
+  floor_common:
+    path: ../floor_common/
+  sqflite_common_ffi: ^2.4.7
