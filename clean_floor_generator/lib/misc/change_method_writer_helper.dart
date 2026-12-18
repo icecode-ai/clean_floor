@@ -1,0 +1,35 @@
+import 'package:clean_floor_generator/misc/annotation_expression.dart';
+import 'package:clean_floor_generator/value_object/change_method.dart';
+import 'package:code_builder/code_builder.dart';
+
+class ChangeMethodWriterHelper {
+  final ChangeMethod _changeMethod;
+
+  ChangeMethodWriterHelper(ChangeMethod changeMethod)
+    : _changeMethod = changeMethod;
+
+  /// Adds the change method signature to the [MethodBuilder].
+  void addChangeMethodSignature(MethodBuilder methodBuilder) {
+    methodBuilder
+      ..annotations.add(overrideAnnotationExpression)
+      ..returns = refer(
+        _changeMethod.returnType.getDisplayString(withNullability: false),
+      )
+      ..name = _changeMethod.name
+      ..requiredParameters.add(_generateParameter());
+
+    if (_changeMethod.requiresAsyncModifier) {
+      methodBuilder..modifier = MethodModifier.async;
+    }
+  }
+
+  Parameter _generateParameter() {
+    final parameter = _changeMethod.parameterElement;
+
+    return Parameter(
+      (builder) => builder
+        ..name = parameter.displayName
+        ..type = refer(parameter.type.getDisplayString(withNullability: false)),
+    );
+  }
+}

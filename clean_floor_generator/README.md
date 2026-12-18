@@ -1,39 +1,21 @@
-<!--
-This README describes the package. If you publish this package to pub.dev,
-this README's contents appear on the landing page for your package.
+# clean_floor_generator
 
-For information about how to write a good package README, see the guide for
-[writing package pages](https://dart.dev/tools/pub/writing-package-pages).
+**The typesafe, reactive and lightweight SQLite abstraction for your Flutter applications (iOS,
+Android, Linux, macOS, Windows)**
 
-For general information about developing packages, see the Dart guide for
-[creating packages](https://dart.dev/guides/libraries/create-packages)
-and the Flutter guide for
-[developing packages and plugins](https://flutter.dev/to/develop-packages).
--->
+Don't import this package!
+You should be using the [clean_floor](https://pub.dev/packages/clean_floor) package, which comes
+with all the annotations.
+Separating the packages brings some benefits for developing the library but not for the users of it.
 
-TODO: Put a short description of the package here that helps potential users
-know whether this package might be useful for them.
+---
 
-## Features
+The library's name derives from the following. *Floor* as the *bottom layer* of
+a [Room](https://developer.android.com/topic/libraries/architecture/room) which points to the
+analogy of the database layer being the bottom and foundation layer of most applications.
+Where *fl* also gives a pointer that the library is used in the Flutter context.
 
-TODO: List what your package can do. Maybe include images, gifs, or videos.
+## Bugs and Feedback
 
-## Getting started
-
-TODO: List prerequisites and provide or point to information on how to
-start using the package.
-
-## Usage
-
-TODO: Include short and useful examples for package users. Add longer examples
-to `/example` folder.
-
-```dart
-const like = 'sample';
-```
-
-## Additional information
-
-TODO: Tell users more about the package: where to find more information, how to
-contribute to the package, how to file issues, what response they can expect
-from the package authors, and more.
+For bugs, questions and discussions please
+use [Github Issues](https://github.com/icecode-ai/clean_floor/issues).
