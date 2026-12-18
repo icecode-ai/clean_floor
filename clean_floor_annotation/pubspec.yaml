@@ -9,11 +9,6 @@ issue_tracker: https://github.com/icecode-ai/clean_floor/issues
 
 environment:
   sdk: ^3.14.0
-  flutter: ">=1.17.0"
-
-dependencies:
-  flutter:
-    sdk: flutter
 
 dev_dependencies:
   flutter_lints: ^6.0.0
