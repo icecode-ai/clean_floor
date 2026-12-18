@@ -1,3 +1,6 @@
 ## 0.0.1
 
-* TODO: Describe initial release.
+* Initial release.
+* Typesafe, reactive SQLite abstraction for Flutter applications.
+* Adapters for insertion, update, deletion, query and migration.
+* sqflite_sqlcipher based encrypted database support.
