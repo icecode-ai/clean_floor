@@ -1,4 +1,3 @@
-// ignore: avoid_classes_with_only_static_members
 /// Utility functions for primary key actions
 class PrimaryKeyHelper {
   /// Creates the WHERE clause in order to select the rows to be changed
@@ -17,9 +16,11 @@ class PrimaryKeyHelper {
 
 extension<T> on Iterable<T> {
   Iterable<R> mapNotNull<R>(R? Function(T element) transform) sync* {
-    for (final element in this) {
-      final transformed = transform(element);
-      if (transformed != null) yield transformed;
+    for (final T element in this) {
+      final R? transformed = transform(element);
+      if (transformed != null) {
+        yield transformed;
+      }
     }
   }
 }

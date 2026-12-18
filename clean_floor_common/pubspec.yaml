@@ -15,6 +15,8 @@ dependencies:
   flutter:
     sdk: flutter
   clean_floor_annotation: ^0.0.1
+  collection: ^1.19.1
+  meta: ^1.19.0
   sqflite_sqlcipher: ^3.4.1
   sqlparser: ^0.45.1
 

@@ -1,7 +1,6 @@
 import 'package:clean_floor_common/src/migration.dart';
 import 'package:sqflite_sqlcipher/sqlite_api.dart';
 
-// ignore: avoid_classes_with_only_static_members
 abstract class MigrationAdapter {
   /// Runs the given [migrations] for migrating the database schema and data.
   static Future<void> runMigrations(
@@ -10,7 +9,7 @@ abstract class MigrationAdapter {
     int endVersion,
     List<Migration> migrations,
   ) async {
-    final relevantMigrations =
+    final List<Migration> relevantMigrations =
         migrations
             .where((migration) => migration.startVersion >= startVersion)
             .toList()

@@ -34,7 +34,10 @@ class UpdateAdapter<T> {
     List<T> items,
     OnConflictStrategy onConflictStrategy,
   ) async {
-    if (items.isEmpty) return;
+    if (items.isEmpty) {
+      return;
+    }
+
     await _updateList(items, onConflictStrategy);
   }
 
@@ -49,14 +52,17 @@ class UpdateAdapter<T> {
     List<T> items,
     OnConflictStrategy onConflictStrategy,
   ) async {
-    if (items.isEmpty) return 0;
+    if (items.isEmpty) {
+      return 0;
+    }
+
     return _updateList(items, onConflictStrategy);
   }
 
   Future<int> _update(T item, OnConflictStrategy onConflictStrategy) async {
-    final values = _valueMapper(item);
+    final Map<String, Object?> values = _valueMapper(item);
 
-    final result = await _database.update(
+    final int result = await _database.update(
       _entityName,
       values,
       where: PrimaryKeyHelper.getWhereClause(_primaryKeyColumnName),
@@ -66,7 +72,11 @@ class UpdateAdapter<T> {
       ),
       conflictAlgorithm: onConflictStrategy.asSqfliteConflictAlgorithm(),
     );
-    if (result != 0) _changeListener?.add(_entityName);
+
+    if (result != 0) {
+      _changeListener?.add(_entityName);
+    }
+
     return result;
   }
 
@@ -74,9 +84,10 @@ class UpdateAdapter<T> {
     List<T> items,
     OnConflictStrategy onConflictStrategy,
   ) async {
-    final batch = _database.batch();
-    for (final item in items) {
-      final values = _valueMapper(item);
+    final Batch batch = _database.batch();
+
+    for (final T item in items) {
+      final Map<String, Object?> values = _valueMapper(item);
 
       batch.update(
         _entityName,
@@ -89,8 +100,12 @@ class UpdateAdapter<T> {
         conflictAlgorithm: onConflictStrategy.asSqfliteConflictAlgorithm(),
       );
     }
-    final result = (await batch.commit(noResult: false)).cast<int>();
-    if (result.isNotEmpty) _changeListener?.add(_entityName);
+
+    final List<int> result = (await batch.commit(noResult: false)).cast<int>();
+    if (result.isNotEmpty) {
+      _changeListener?.add(_entityName);
+    }
+
     return result.isNotEmpty
         ? result.reduce((sum, element) => sum + element)
         : 0;

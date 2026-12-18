@@ -29,7 +29,10 @@ class DeletionAdapter<T> {
   }
 
   Future<void> deleteList(List<T> items) async {
-    if (items.isEmpty) return;
+    if (items.isEmpty) {
+      return;
+    }
+
     await _deleteList(items);
   }
 
@@ -38,12 +41,15 @@ class DeletionAdapter<T> {
   }
 
   Future<int> deleteListAndReturnChangedRows(List<T> items) async {
-    if (items.isEmpty) return 0;
+    if (items.isEmpty) {
+      return 0;
+    }
+
     return _deleteList(items);
   }
 
   Future<int> _delete(T item) async {
-    final result = await _database.delete(
+    final int result = await _database.delete(
       _entityName,
       where: PrimaryKeyHelper.getWhereClause(_primaryKeyColumnNames),
       whereArgs: PrimaryKeyHelper.getPrimaryKeyValues(
@@ -51,13 +57,18 @@ class DeletionAdapter<T> {
         _valueMapper(item),
       ),
     );
-    if (result != 0) _changeListener?.add(_entityName);
+
+    if (result != 0) {
+      _changeListener?.add(_entityName);
+    }
+
     return result;
   }
 
   Future<int> _deleteList(List<T> items) async {
-    final batch = _database.batch();
-    for (final item in items) {
+    final Batch batch = _database.batch();
+
+    for (final T item in items) {
       batch.delete(
         _entityName,
         where: PrimaryKeyHelper.getWhereClause(_primaryKeyColumnNames),
@@ -67,8 +78,12 @@ class DeletionAdapter<T> {
         ),
       );
     }
-    final result = (await batch.commit(noResult: false)).cast<int>();
-    if (result.isNotEmpty) _changeListener?.add(_entityName);
+
+    final List<int> result = (await batch.commit(noResult: false)).cast<int>();
+    if (result.isNotEmpty) {
+      _changeListener?.add(_entityName);
+    }
+
     return result.isNotEmpty
         ? result.reduce((sum, element) => sum + element)
         : 0;

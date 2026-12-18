@@ -29,16 +29,21 @@ class InsertionAdapter<T> {
     List<T> items,
     OnConflictStrategy onConflictStrategy,
   ) async {
-    if (items.isEmpty) return;
-    final batch = _database.batch();
-    for (final item in items) {
+    if (items.isEmpty) {
+      return;
+    }
+
+    final Batch batch = _database.batch();
+    for (final T item in items) {
       batch.insert(
         _entityName,
         _valueMapper(item),
         conflictAlgorithm: onConflictStrategy.asSqfliteConflictAlgorithm(),
       );
     }
+
     await batch.commit(noResult: true);
+
     _changeListener?.add(_entityName);
   }
 
@@ -50,8 +55,11 @@ class InsertionAdapter<T> {
     List<T> items,
     OnConflictStrategy onConflictStrategy,
   ) async {
-    if (items.isEmpty) return [];
-    final batch = _database.batch();
+    if (items.isEmpty) {
+      return [];
+    }
+
+    final Batch batch = _database.batch();
     for (final item in items) {
       batch.insert(
         _entityName,
@@ -59,18 +67,26 @@ class InsertionAdapter<T> {
         conflictAlgorithm: onConflictStrategy.asSqfliteConflictAlgorithm(),
       );
     }
-    final result = (await batch.commit(noResult: false)).cast<int>();
-    if (result.isNotEmpty) _changeListener?.add(_entityName);
+
+    final List<int> result = (await batch.commit(noResult: false)).cast<int>();
+    if (result.isNotEmpty) {
+      _changeListener?.add(_entityName);
+    }
+
     return result;
   }
 
   Future<int> _insert(T item, OnConflictStrategy onConflictStrategy) async {
-    final result = await _database.insert(
+    final int result = await _database.insert(
       _entityName,
       _valueMapper(item),
       conflictAlgorithm: onConflictStrategy.asSqfliteConflictAlgorithm(),
     );
-    if (result != 0) _changeListener?.add(_entityName);
+
+    if (result != 0) {
+      _changeListener?.add(_entityName);
+    }
+
     return result;
   }
 }
