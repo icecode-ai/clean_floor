@@ -6,9 +6,11 @@ extension IterableExtension<T> on Iterable<T> {
   }
 
   Iterable<R> mapNotNull<R>(R? Function(T element) transform) sync* {
-    for (final element in this) {
-      final transformed = transform(element);
-      if (transformed != null) yield transformed;
+    for (final T element in this) {
+      final R? transformed = transform(element);
+      if (transformed != null) {
+        yield transformed;
+      }
     }
   }
 
@@ -18,9 +20,11 @@ extension IterableExtension<T> on Iterable<T> {
   /// The elements in the resulting list are in the same order as they were in
   /// the source collection.
   Iterable<T> distinctBy<R>(R Function(T element) selector) sync* {
-    final existing = HashSet<R>();
-    for (final current in this) {
-      if (existing.add(selector(current))) yield current;
+    final HashSet<R> existing = HashSet<R>();
+    for (final T current in this) {
+      if (existing.add(selector(current))) {
+        yield current;
+      }
     }
   }
 }

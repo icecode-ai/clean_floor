@@ -12,14 +12,12 @@ extension TypeConverterElementExtension on Element {
   /// Returns a set of [TypeConverter]s found in the @TypeConverters
   /// annotation on this element
   Set<TypeConverter> getTypeConverters(TypeConverterScope scope) {
-    // ignore: experimental_member_use
     if (hasAnnotation(annotations.TypeConverters)) {
-      // ignore: experimental_member_use
-      final typeConverterElements = getAnnotation(annotations.TypeConverters)
-          ?.getField(AnnotationField.typeConverterValue)
-          ?.toListValue()
-          ?.mapNotNull((object) => object.toTypeValue()?.element);
-
+      final Iterable<Element>? typeConverterElements =
+          getAnnotation(annotations.TypeConverters)
+              ?.getField(AnnotationField.typeConverterValue)
+              ?.toListValue()
+              ?.mapNotNull((object) => object.toTypeValue()?.element);
       if (typeConverterElements == null || typeConverterElements.isEmpty) {
         throw ProcessorError(
           message: 'There are no type converts defined even though the @TypeConverters annotation is used.',
@@ -28,9 +26,8 @@ extension TypeConverterElementExtension on Element {
         );
       }
 
-      final typeConverterClassElements = typeConverterElements
-          .cast<ClassElement>();
-
+      final Iterable<ClassElement> typeConverterClassElements =
+          typeConverterElements.cast<ClassElement>();
       if (typeConverterClassElements.any(
         (element) => !element.isTypeConverter,
       )) {
